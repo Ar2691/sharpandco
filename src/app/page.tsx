@@ -56,11 +56,13 @@ export default function Home() {
   // Load shop data on mount
   useEffect(() => {
     async function load() {
+      const base = window.location.origin
       const [shopRes, servicesRes, barbersRes] = await Promise.all([
-        fetch(`/api/shop?shopId=${SHOP_ID}`),
-        fetch(`/api/services?shopId=${SHOP_ID}`),
-        fetch(`/api/barbers?shopId=${SHOP_ID}`),
+        fetch(`${base}/api/shop?shopId=${SHOP_ID}`),
+        fetch(`${base}/api/services?shopId=${SHOP_ID}`),
+        fetch(`${base}/api/barbers?shopId=${SHOP_ID}`),
       ])
+      
       const { shop } = await shopRes.json()
       const { services } = await servicesRes.json()
       const { barbers } = await barbersRes.json()
